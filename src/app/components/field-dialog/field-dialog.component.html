@@ -1,0 +1,39 @@
+<div class="overlay" (click)="close()">
+      <div class="dialog-card" (click)="$event.stopPropagation()">
+        
+        <div class="header">Configure {{ type }}</div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          
+          <div class="form-group">
+            <label>Field Key (JSON) *</label>
+            <input formControlName="key" placeholder="e.g. arrivalTime">
+          </div>
+
+          <div class="form-group">
+            <label>Label *</label>
+            <input formControlName="label" placeholder="e.g. Arrival Time">
+          </div>
+
+          <div class="form-group">
+            <label>Placeholder</label>
+            <input formControlName="placeholder">
+          </div>
+
+          <div *ngIf="type === 'DATE_TIME'" class="row">
+            <label><input type="checkbox" formControlName="allowDateSelection"> Date?</label>
+            <label><input type="checkbox" formControlName="allowTimeSelection"> Time?</label>
+          </div>
+
+          <div *ngIf="type === 'TEXT_INPUT'" class="row">
+             <label><input type="checkbox" formControlName="isTextArea"> Is Multiline?</label>
+          </div>
+
+          <div class="actions">
+            <button type="button" (click)="close()">Cancel</button>
+            <button type="submit" class="primary" [disabled]="form.invalid">Save</button>
+          </div>
+        </form>
+
+      </div>
+    </div>

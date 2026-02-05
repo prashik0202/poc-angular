@@ -1,0 +1,13 @@
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 2000; }
+    .dialog-card { background: white; padding: 25px; border-radius: 8px; width: 350px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    h3 { margin-top: 0; color: #333; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+    input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    .checkbox { display: flex; align-items: center; }
+    .checkbox input { width: auto; margin-right: 10px; }
+    .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; }
+    .save { background: #007bff; color: white; }
+    .save:disabled { background: #ccc; }
+    .cancel { background: #eee; }

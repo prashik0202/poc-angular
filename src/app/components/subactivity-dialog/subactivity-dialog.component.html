@@ -1,0 +1,31 @@
+<div class="overlay" (click)="cancel.emit()">
+      <div class="dialog-card" (click)="$event.stopPropagation()">
+        <h3>{{ isEditMode ? 'Edit' : 'New' }} Subactivity</h3>
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          
+          <div class="form-group">
+            <label>Subactivity Name *</label>
+            <input formControlName="name" placeholder="e.g. Estimated Arrival Time">
+          </div>
+
+          <div class="form-group">
+            <label>Subactivity Key *</label>
+            <input formControlName="subactivityKey" placeholder="e.g. ESTIMATED_ARRIVAL_TIME">
+          </div>
+
+          <div class="form-group checkbox">
+            <label>
+              <input type="checkbox" formControlName="canSkip">
+              Can Skip?
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="cancel" (click)="cancel.emit()">Cancel</button>
+            <button type="submit" class="save" [disabled]="form.invalid">
+              {{ isEditMode ? 'Update' : 'Create' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
